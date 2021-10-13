@@ -12,21 +12,21 @@ Sets a register to an immediate value.
 ## `ld <reg> <addr>` Load
 Loads a value from memory into a register.
 
-## `ldi <reg1> <reg2>` Load Indirect
+## `ldi <reg1> <reg2>` Load indirect
 1. Takes two bytes from registers `reg2` and `reg2 + 1`.
 2. Using the bytes as a memory address, loads the value at that address into `reg1`.
 
 ## `st <reg> <addr>` Store
 Stores the value in a register to a memory address.
 
-## `sti <reg1> <reg2> Store Indirect
+## `sti <reg1> <reg2>` Store indirect
 1. Takes two bytes from registers `reg2` and `reg2 + 1`.
 2. Using the bytes as a memory address, stores the value in `reg1` into that address.
 
 ## `add <reg1> <reg2> <reg3>` Add
 ## `sub <reg1> <reg2> <reg3>` Subtract
 ## `mul <reg1> <reg2> <reg3>` Multiply
-1. Adds/subtracts/multiplies two numbers at `reg1` and `reg2`.
+1. Adds/subtracts/multiplies two numbers in `reg1` and `reg2`.
 2. Stores the low byte of the result into `reg3`.
 3. Stores the high byte of the result into the `h` register (register 32).
 
@@ -34,3 +34,51 @@ Stores the value in a register to a memory address.
 1. Divides the value in `reg1` by the value in `reg2`.
 2. Stores the result in `reg3`.
 3. Stores the division remainder into the `r` register (register 33).
+
+## `and <reg1> <reg2> <reg3>` Bitwise AND
+## `or <reg1> <reg2> <reg3>` Bitwise OR
+## `xor <reg1> <reg2> <reg3>` Bitwise XOR
+1. Performs a bitwise operation on the values in `reg1` and `reg2`.
+2. Stores the result in `reg3`.
+
+## `eq <reg1> <reg2> <reg3>` Equals
+1. Checks if the values in `reg1` and `reg2` are equal.
+2. Stores the result in `reg3`, 1 if equal, 0 if not equal.
+
+## `lt <reg1> <reg2> <reg3>` Less than
+## `gt <reg1> <reg2> <reg3>` Greater than
+1. Checks if the value in `reg1` is less/greater than the value in `reg2`.
+2. Stores the result in `reg3`, 1 if condition is true, 0 if false.
+
+## `jmp <addr>` Jump
+Jumps to a memory address.
+
+## `cj <reg> <addr>` Conditional jump
+If the value in the register is not 0, jumps to the address.
+
+## `js <addr>` Jump subroutine
+Jumps to a memory address, `ret` can be used to return back.
+
+## `cjs <reg> <addr>` Conditional jump subroutine
+If the value in the register is not 0, jumps to the address.
+
+## `ret` Return
+Jumps back to the instruction after a `js` or `cjs`.
+
+## `dw <reg1> <reg2> <reg3>`
+## `at <reg1> <reg2>` Draw
+1. These two instructions work as a pair, drawing an image from the tileset on the screen.
+2. `dw` sets the source coordinates, X to the value in `reg1` and Y to the value in `reg2`.
+3. `dw` sets the size of the image to `reg3` (width and height are the same)
+4. `at` sets the destination coordinates, X to the value in `reg1` and Y to the value in `reg2`.
+5. `at` draws the source image on screen at the destination coordinates.
+
+## `key <reg1> <reg2>` Key
+1. Checks if the key code in `reg1` is pressed.
+2. Stores the result into `reg2`, 1 if pressed, 0 if not.
+
+## `snd`
+Plays a sound. Not implemented yet.
+
+## `end`
+Draws a frame. The next frame will be cleared with black.
