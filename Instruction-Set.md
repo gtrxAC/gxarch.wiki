@@ -24,7 +24,13 @@ Stores the value in a register to a memory address.
 2. Using the bytes as a memory address, stores the value in `reg1` into that address.
 
 ## `add <reg1> <reg2> <reg3>` Add
-## `add <reg1> <reg2> <reg3>` Add
-1. Adds/subtracts/multiplies two numbers at `reg1` and `reg2` together.
+## `sub <reg1> <reg2> <reg3>` Subtract
+## `mul <reg1> <reg2> <reg3>` Multiply
+1. Adds/subtracts/multiplies two numbers at `reg1` and `reg2`.
 2. Stores the low byte of the result into `reg3`.
-3. Stores the high byte of the result 
+3. Stores the high byte of the result into the `h` register (register 32).
+
+## `div <reg1> <reg2> <reg3>` Divide
+1. Divides the value in `reg1` by the value in `reg2`.
+2. Stores the result in `reg3`.
+3. Stores the division remainder into the `r` register (register 33).
