@@ -1,4 +1,3 @@
-# Instructions
 Instructions can have three types of arguments:
 * `reg`: Register. Most instructions operate on registers, load/store are used to access the main memory. Takes one byte.
 * `val`: Immediate value. This is a value that is directly part of the instruction, and doesn't depend on registers/memory. Only `ld` uses immediate values. Takes one byte.
@@ -29,12 +28,12 @@ Stores the value in a register to a memory address.
 ### `mul <reg1> <reg2> <reg3>` Multiply
 1. Adds/subtracts/multiplies two numbers in `reg1` and `reg2`.
 2. Stores the low byte of the result into `reg3`.
-3. Stores the high byte of the result into the `h` register (register 32).
+3. Stores the high byte of the result into the `h` register (register 30).
 
 ### `div <reg1> <reg2> <reg3>` Divide
 1. Divides the value in `reg1` by the value in `reg2`.
 2. Stores the result in `reg3`.
-3. Stores the division remainder into the `r` register (register 33).
+3. Stores the division remainder into the `r` register (register 31).
 
 ### `and <reg1> <reg2> <reg3>` Bitwise AND
 ### `or <reg1> <reg2> <reg3>` Bitwise OR
@@ -49,7 +48,7 @@ Stores the value in a register to a memory address.
 ### `lt <reg1> <reg2> <reg3>` Less than
 ### `gt <reg1> <reg2> <reg3>` Greater than
 1. Checks if the value in `reg1` is less/greater than the value in `reg2`.
-2. Stores the result in `reg3`, 1 if condition is true, 0 if false.
+2. Stores the result in `reg3`, 1 if the condition is true, 0 if false.
 
 ### `jmp <addr>` Jump
 Jumps to a memory address.
