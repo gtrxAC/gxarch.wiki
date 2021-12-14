@@ -82,4 +82,6 @@ Jumps back to the instruction after a `js` or `cjs`.
 Plays a sound. Not implemented yet.
 
 ### `end`
-Draws a frame. The next frame will be cleared with black.
+1. Draws a frame. The next frame will be cleared with black.
+2. Checks for keyboard and mouse updates.
+If this instruction is not used, the window will freeze and must be force closed.
