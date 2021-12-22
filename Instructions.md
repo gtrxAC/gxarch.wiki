@@ -1,6 +1,6 @@
 Instructions can have three types of arguments:
 * `reg`: Register. Most instructions operate on registers, load/store are used to access the main memory. Takes one byte.
-* `val`: Immediate value. This is a value that is directly part of the instruction, and doesn't depend on registers/memory. Only `ld` uses immediate values. Takes one byte.
+* `val`: Immediate value. This is a value that is directly part of the instruction, and doesn't depend on registers/memory. Only `set` uses immediate values. Takes one byte.
 * `addr`: Memory address. Takes two bytes, in little endian order.
 
 ### `nop` No operation
