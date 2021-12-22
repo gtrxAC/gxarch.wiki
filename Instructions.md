@@ -65,10 +65,10 @@ If the value in the register is not 0, jumps to the address.
 ### `ret` Return
 Jumps back to the instruction after a `js` or `cjs`.
 
-### `dw <reg1> <reg2> <reg3>` Draw
-1. `dw` and `at` work as a pair, `dw` takes a part of the tileset and `at` draws it on screen.
-2. Sets the source X to the value in `reg1` and Y to the value in `reg2`.
-3. Sets the size to `reg3` (width and height are the same)
+### `dw <reg1> <reg2> <reg3> <reg4>` Draw
+`dw` and `at` work as a pair, `dw` takes a part of the tileset and `at` draws it on screen.
+1. Sets the source X to the value in `reg1` and Y to the value in `reg2`.
+2. Sets the width to `reg3` and height to `reg4`.
 
 ### `at <reg1> <reg2>`
 1. Sets the destination X to the value in `reg1` and Y to the value in `reg2`.
