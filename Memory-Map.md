@@ -8,7 +8,7 @@
   * If disabled, this is just part of ROM/RAM.
 
 * `0xFF00 - 0xFFFF` Reserved
-Reserved memory locations can be written to, but cannot be executed as code.
+  * Reserved memory locations can be written to, but cannot be executed as code.
   * `0xFF01` Mouse X position
   * `0xFF02` Mouse Y position
   * `0xFF03` Is left mouse button pressed? 1 = yes, 0 = no
