@@ -4,7 +4,7 @@
 
 * `0xF000 - 0xFEFF` Save RAM
   * The contents of SRAM are saved to a file when exiting.
-  * Must be enabled by setting the SRAM toggle `0xFF01` to 1.
+  * Must be enabled by setting the SRAM toggle `0xFF05` to 1.
   * If disabled, this is just part of RAM.
 
 * `0xFF00 - 0xFFFF` Reserved
