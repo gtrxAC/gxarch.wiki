@@ -1,8 +1,6 @@
 # Default tileset
 
-`assets/tileset.png` is used as the default tileset for programs which don't have
-their own tileset image. It only contains the default font, which is compatible
-with the `std/print.gxs` subroutine, with the parameters:
+`assets/tileset.png` is used as the default tileset for programs which don't have their own tileset image. It only contains the default font, which is compatible with the `std/print.gxs` subroutine, with the parameters:
 
 ```
 val PRINT_CHARSPERLINE 32  ; each line has 32 characters (128px total)
@@ -10,6 +8,7 @@ val PRINT_WIDTH 4          ; each character is 4 pixels wide
 val PRINT_HEIGHT 8         ; and 8 pixels tall
 .include std/print.gxs
 ```
+There is also `assets/tileset2.png` which is fully compatible with the default tileset but has black borders around all characters to make them more visible with light backgrounds. It is not used by default but can be used as a base for custom tilesets. The `arrows` example uses it because the default tileset is hard to see with a green background.
 
 # Default tileset in gxvm.html
 In the web version, a base64 encoded copy of tileset.png is included in the HTML file. To replace the default tileset, follow these steps:
