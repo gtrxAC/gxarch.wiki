@@ -2,6 +2,8 @@
 * [hello.gxs](https://github.com/gtrxAC/gxarch/blob/main/examples/hello.gxs) is a well documented hello world which shows how to call standard library routines.
 * [arrows.gxs](https://github.com/gtrxAC/gxarch/blob/main/examples/arrows.gxs) shows how to create a moving player character and get user input.
 * [template.gxs](https://github.com/gtrxAC/gxarch/blob/main/examples/template.gxs) shows a basic program structure and can be used as a base for your own programs.
+* [mouse.gxs](https://github.com/gtrxAC/gxarch/blob/main/examples/mouse.gxs) shows how to read mouse variables.
+* [cps.gxs](https://github.com/gtrxAC/gxarch/blob/main/examples/cps.gxs) is a simple game with buttons that change the game's state.
 
 # `if` statement
 ```asm
@@ -23,6 +25,22 @@ myifstmt:
 
 afterifstmt:
     ; this gets run after the if statement, regardless of condition
+    ; ...
+```
+
+# `if` statement (using subroutines)
+```asm
+; Assuming the condition you want to check is in register %1.
+
+    ; do stuff that changes %1
+    ; ...
+    cjs %1 myifstmt
+    ; this gets run after the if statement, regardless of condition
+    ; ...
+    ; use jump instructions as guards to make sure you don't go inside the if statement again!
+
+myifstmt:
+    ; do stuff if condition passed
     ; ...
 ```
 
