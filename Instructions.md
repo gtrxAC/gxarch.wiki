@@ -77,11 +77,18 @@ Jumps back to the instruction after a `js` or `cjs`.
 ### `key <reg1> <reg2>` Key
 1. Checks if the key code in `reg1` is pressed.
 2. Stores the result into `reg2`, 1 if pressed, 0 if not.
+* [`key.gxs`](https://github.com/gtrxAC/gxarch/blob/main/examples/key.gxs) shows how to scan the keyboard for the currently pressed key.
+* [`arrows.gxs`](https://github.com/gtrxAC/gxarch/blob/main/examples/arrows.png) shows how to implement WASD/arrow key control in a game.
 
-### `snd`
-Plays a sound. Not implemented yet.
+### `snd <reg1> <reg2> <reg3> <reg4>` Sound
+Plays a sound.
+* `reg1` contains the waveform type (0 = square, 1 = sawtooth, 2 = sine, 3 = noise). There are constants for these in [`std/common.gxs`](https://github.com/gtrxAC/gxarch/blob/main/std/common.gxs).
+* `reg2` contains the frequency value, in currently unspecified units.
+* `reg3` contains the sustain value (how long the sound is).
+* `reg4` contains the decay value (how long the fade out is).
+[`sfx.gxs`](https://github.com/gtrxAC/gxarch/blob/main/examples/sfx.gxs) is a good example for the `snd` instruction, you can use it to experiment with different values.
 
-### `end`
+### `end` End frame
 1. Draws a frame. The next frame will be cleared with black.
 2. Checks for keyboard and mouse updates.
 If this instruction is not used, the window will freeze and must be force closed.
