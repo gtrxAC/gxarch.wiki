@@ -82,7 +82,7 @@ Jumps back to the instruction after a `js` or `cjs`.
 
 ### `snd <reg1> <reg2> <reg3> <reg4>` Sound
 Plays a sound.
-* `reg1` contains the waveform type (0 = square, 1 = sawtooth, 2 = sine, 3 = noise). There are constants for these in [`std/common.gxs`](https://github.com/gtrxAC/gxarch/blob/main/std/common.gxs).
+* `reg1` contains the waveform type (0 = square, 1 = sawtooth, 2 = sine, 3 = noise). There are constants for these in [`std/common.gxs`](https://github.com/gtrxAC/gxarch/blob/main/std/common.gxs). Multiple sounds with different waveform types can be played at the same time (4 audio channels).
 * `reg2` contains the frequency value, in currently unspecified units.
 * `reg3` contains the sustain value (how long the sound is).
 * `reg4` contains the decay value (how long the fade out is).
