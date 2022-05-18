@@ -10,7 +10,7 @@ Sets a register to a value.
 Loads a value from a memory address to a register. Only RAM and SRAM (addresses `0xE000` to `0xFFFF`) can be accessed by this instruction.
 
 ## 3 `st <reg> <addr>` Store
-Stores a value from a register to a memory address. Only RAM and SRAM (addresses `0xE000` to `0xFFFF`) can be accessed by this instruction.
+Stores a value from a register to a memory address. Only RAM and SRAM can be accessed by this instruction.
 
 ## 4 `add <val> <val> <reg>` Add
 ## 5 `sub <val> <val> <reg>` Subtract
@@ -48,13 +48,13 @@ Passes an argument to the next called function or system call. These arguments c
 Jumps to a location in the ROM (addresses `0x0000` to `0x8000`).
 
 ## 23 `cj <reg> <addr>` Conditional jump
-Like `jmp`, but calls a function (subroutine) instead of just jumping.
+Does the same as `jmp`, but only if the value in the specified register is not 0.
 
 ## 24 `js <addr>` Jump to subroutine
 Calls a function (subroutine) at a location in the ROM (addresses `0x0000` to `0x8000`).
 
 ## 25 `cjs <reg> <addr>` Conditional jump to subroutine
-Like `js`, but calls a function (subroutine) instead of just jumping.
+Does the same as `js`, but only if the value in the specified register is not 0.
 
 ## 26 `ret` Return
 Returns back from a function to where it was called.
