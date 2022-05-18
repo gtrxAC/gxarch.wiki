@@ -1,6 +1,6 @@
 The gxarch assembler has three different types of variables. Variables can be global (accessible from anywhere within that program, after it has been defined) or local to a block scope inside braces `{ ... }`. They can be shadowed, so if two variables of the same name exist, one is global and one is local to the current scope, the local one is always used inside that scope.
 
-Variables of different types cannot be mixed together, so for example an instruction that wants an address cannot receive a value. However, if an instruction wants a value or address but you want to read a register instead of using a constant value, you can put the register in `[brackets]`. If a `[register]` is used in place of an address, the high byte of the address is read from `register` and the low byte is read from `register + 1`.
+Variables of different types cannot be mixed together, so for example an instruction that wants an address cannot receive a value. However, if an instruction wants a value or address but you want to read a register instead of using a constant value, you can put the register in `[brackets]`.
 
 There are a few compile time instructions for managing variables. These are not actual instructions executed by the emulator.
 
