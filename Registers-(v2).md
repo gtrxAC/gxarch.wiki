@@ -16,7 +16,7 @@ function: {
 	args a, b
 
 	; This function gets arguments %32 = 1 and %33 = 2
-	; 'args' allows %32 to be written as 'a' and %33 as 'b'
+	; The 'args' instruction allows them to be referred to as 'a' and 'b'.
 	; ...
 }
 ```
@@ -28,9 +28,8 @@ function: {
 	vars a, b, c
 
 	; This function has its own values for registers %40 to %47.
-	; The values are initialized to zero.
 	; These values cannot be accessed by other functions.
-	; 'vars' allows %40 to be written as 'a', %41 as 'b', and %42 as 'c'.
+	; The 'vars' instruction allows them to be referred to as 'a', 'b', and 'c'.
 	; ...
 }
 ```
