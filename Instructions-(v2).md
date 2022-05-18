@@ -1,4 +1,4 @@
-gxarch is designed to have few instructions compared to other instruction sets, but still be somewhat easy to use. There are currently 29 instructions. Due to the instruction encoding, there cannot be more than 32 instructions. Graphics and sound related instructions are grouped into syscalls, system calls. Each instruction also takes 3 or less arguments.
+gxarch is designed to have few instructions compared to other instruction sets, but still be somewhat easy to use. There are currently 29 instructions. Due to the instruction encoding, there cannot be more than 32 instructions. Graphics and sound related instructions are grouped into [syscalls](https://github.com/gtrxAC/gxarch/wiki/Syscalls). Each instruction also takes 3 or less arguments.
 
 ## 0 `nop` No operation
 Does nothing.
@@ -63,4 +63,4 @@ Returns back from a function to where it was called.
 Returns back from a function to where it was called, and sets `rVal` (register `%48`) to the specified value. `set rVal 1` `ret` is the same as `retv 1`.
 
 ## 28 `sys <val>` Syscall
-Performs a system call with the specified number ID.
+Performs a [system call](https://github.com/gtrxAC/gxarch/wiki/Syscalls) with the specified number ID.
