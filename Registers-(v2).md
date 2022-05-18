@@ -54,4 +54,4 @@ Note: Values related to button/key presses indicate how many frames the button h
 * 59 (`kAct3`): action key 3, bound to L
 * 60-61 (`clearX`, `clearY`): clear color X/Y, one pixel from the tileset at this location is taken and its color will be the screen background color.
 * 62 (`rand`): random number
-* 63 (`resH`): high byte of arithmetic result (`add`, `sub`, `mul`, `div`), also known as overflow register
+* 63 (`resH`): high byte of arithmetic result (`add`, `sub`, `mul`), also known as the overflow register
