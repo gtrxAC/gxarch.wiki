@@ -1,10 +1,9 @@
-
 gxarch has 64 registers, from 0 to 63. The registers can be thought of as 64 bytes of "scratch RAM" or "fast RAM" that can be accessed by any instruction without having to load or store. The registers are divided into a few sections:
 
-## `0 - 31` General purpose
+### `0 - 31` General purpose
 The first 32 registers are not reserved for any specific purpose and can be used for anything. These are most often used for variables with a short life span, such as results of quick calculations. Commonly used variables can also be kept here, for example the player's position or score in a game. The standard library does not use these registers, and other common utility functions should use argument/local registers instead.
 
-## `32 - 39` Function arguments
+### `32 - 39` Function arguments
 Arguments given to the current function using the `arg` instruction. This works like a stack, each function call gets its own arguments and functions cannot access arguments of other functions.
 ```asm
 main:
@@ -21,7 +20,7 @@ function: {
 }
 ```
 
-## `40 - 47` Function locals
+### `40 - 47` Function locals
 These registers are used for holding temporary variables in a function. They also work like a stack.
 ```asm
 function: {
@@ -34,7 +33,7 @@ function: {
 }
 ```
 
-## `48 - 63` Reserved
+### `48 - 63` Reserved
 These registers are reserved for internal values, such as user input.
 
 Note: Values related to button/key presses indicate how many frames the button has been pressed for, 0 if not pressed.
