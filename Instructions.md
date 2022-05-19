@@ -16,10 +16,10 @@ Does nothing.
 Sets a register to a value.
 
 ### 2 `ld <reg> <addr>` Load
-Loads a value from a memory address to a register. Only RAM and SRAM (addresses `0xE000` to `0xFFFF`) can be accessed by this instruction.
+Loads a value from a memory address to a register.
 
 ### 3 `st <reg> <addr>` Store
-Stores a value from a register to a memory address. Only RAM and SRAM can be accessed by this instruction.
+Stores a value from a register to a memory address. Only RAM and SRAM (addresses `0xE000` to `0xFFFF`) can be accessed by this instruction.
 
 ### 4 `add <val> <val> <reg>` Add
 ### 5 `sub <val> <val> <reg>` Subtract
@@ -45,25 +45,27 @@ Performs a comparison on two numbers and saves the result in the specified regis
 ### 17 `gtj <val> <val> <addr>` Jump if greater than
 Jumps to a location in the ROM (addresses `0x0000` to `0x8000`) if the comparison returns true. These are the same as `eq/lt/gt val1 val2 somereg` `cj somereg addr`, except a register doesn't have to be used to hold the comparison's result.
 
-### 18 `eqjs <val> <val> <addr>` Jump to subroutine if equal
-### 19 `ltjs <val> <val> <addr>` Jump to subroutine if less than
-### 20 `gtjs <val> <val> <addr>` Jump to subroutine if greater than
-Like `eqj`, `ltj`, and `gtj`, but calls a function (subroutine) instead of just jumping.
+### 18 `eqc <val> <val> <addr>` Call function if equal
+### 19 `ltc <val> <val> <addr>` Call function if less than
+### 20 `gtc <val> <val> <addr>` Call function if greater than
+Like `eqj`, `ltj`, and `gtj`, but calls a function instead of just jumping.
 
 ### 21 `arg <val>` Argument
-Passes an argument to the next called function or system call. These arguments can be accessed by the next called function with the [argument registers](https://github.com/gtrxAC/gxarch/wiki/Registers#32-39-function-arguments). Up to 8 arguments can be passed at a time by running this instruction multiple times (doesn't have to be consecutive, there can be other instructions in between).
+Passes an argument to the next called function or system call. These arguments can be accessed by the next called function with the [argument registers](https://github.com/gtrxAC/gxarch/wiki/Registers#32-39-function-arguments). Up to 8 arguments can be passed at a time by running this instruction multiple times (doesn't have to be consecutive, there can be other instructions in between). In assembly, multiple `arg` instructions can be written as one by giving it multiple arguments separated by commas: `arg <val>, <val>, ...`
+
+Note: instructions can receive three different [types of arguments](https://github.com/gtrxAC/gxarch/wiki/Instructions#argument-types) but functions can only receive values.
 
 ### 22 `jmp <addr>` Jump
 Jumps to a location in the ROM (addresses `0x0000` to `0x8000`).
 
 ### 23 `cj <reg> <addr>` Conditional jump
-Does the same as `jmp`, but only if the value in the specified register is not 0.
+Jumps to a location in the ROM if the value in the specified register is not 0.
 
-### 24 `js <addr>` Jump to subroutine
-Calls a function (subroutine) at a location in the ROM (addresses `0x0000` to `0x8000`).
+### 24 `call <addr>` Call function
+Calls a function at a location in the ROM (addresses `0x0000` to `0x8000`).
 
-### 25 `cjs <reg> <addr>` Conditional jump to subroutine
-Does the same as `js`, but only if the value in the specified register is not 0.
+### 25 `cc <reg> <addr>` Conditional call
+Calls a function at a location in the ROM if the value in the specified register is not 0.
 
 ### 26 `ret` Return
 Returns back from a function to where it was called.
