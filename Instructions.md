@@ -2,11 +2,13 @@ gxarch is designed to have few instructions compared to other instruction sets, 
 
 ## Argument types
 There are three types of instruction arguments:
-* `reg`: Register. Most instructions operate on registers, load/store are used to access the main memory. Takes one byte.
+* `reg`: [Register](https://github.com/gtrxAC/gxarch/wiki/Registers). Most instructions operate on registers, load/store are used to access the main memory. Takes one byte.
 * `val`: Immediate value. This is a constant value that is directly part of the instruction.
 * `addr`: Memory address. Takes two bytes, in little endian order.
 
-If an instruction wants a value or address but you want to read a register instead of using a constant value, you can put the register in `[brackets]`. If a `[register]` is used in place of an address, the high byte of the address is read from `register` and the low byte is read from `register + 1`. 
+If an instruction wants a value or address but you want to read a register instead of using a constant value, you can put the register in `[brackets]`. If a `[register]` is used in place of an address, the high byte of the address is read from `register` and the low byte is read from `register + 1`.
+
+Also see [Variables](https://github.com/gtrxAC/gxarch/wiki/Variables).
 
 ## Instructions
 ### 0 `nop` No operation
