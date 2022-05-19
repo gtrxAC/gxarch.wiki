@@ -1,1 +1,3 @@
 Welcome to the gxarch wiki!
+
+The wiki explains some of the most important parts of gxarch. The pages often refer to each other, so it's recommended to read all of the pages to get a good understanding of gxarch. Some of the smaller details of gxarch are not documented here, so it's always best to look at the [examples](https://github.com/gtrxAC/gxarch/tree/main/examples). There is a good chance that a common programming or design pattern has already been implemented in an example.
