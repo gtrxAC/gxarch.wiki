@@ -36,7 +36,7 @@ function: {
 ### `48 - 63` Reserved
 These registers are reserved for internal values, such as user input.
 
-Note: Values related to button/key presses indicate how many frames the button has been pressed for, 0 if not pressed.
+Note: Values related to button/key presses indicate how many frames the button has been pressed for, 0 if not pressed. If they reach 255, they will not overflow, they stay at 255.
 
 * 48 (`rVal`): function return value, set with the `retv` instruction
 * 49 (`mouseX`): mouse X position, 0 to 191
