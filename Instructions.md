@@ -70,7 +70,7 @@ Calls a function at a location in the ROM (addresses `0x0000` to `0x8000`).
 Calls a function at a location in the ROM if the value in the specified register is not 0.
 
 ### 26 `ret` Return
-Returns back from a function to where it was called.
+Returns back from a function to where it was called. This does not change the return value register.
 
 ### 27 `retv <val>` Return with value
 Returns back from a function to where it was called, and sets `rVal` (register `%48`) to the specified value. `set rVal 1` `ret` is the same as `retv 1`.
